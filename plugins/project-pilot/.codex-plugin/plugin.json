@@ -1,0 +1,29 @@
+{
+  "name": "project-pilot",
+  "version": "0.1.0",
+  "description": "Lightweight cross-session collaboration for large projects and complex requirements.",
+  "license": "MIT",
+  "keywords": [
+    "project-management",
+    "cross-session",
+    "handoff",
+    "agent-workflow",
+    "context-continuity"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Project Pilot",
+    "shortDescription": "Keep complex projects reliable across conversations.",
+    "longDescription": "A lightweight workflow that stores minimal project state, lets fresh conversations resume reliably, asks only outcome-changing questions, verifies delivery, and makes the user's next action explicit.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Manage this complex project and let me focus on the result.",
+      "Resume this project from its saved state.",
+      "Prepare a reliable handoff to a fresh conversation."
+    ]
+  }
+}
