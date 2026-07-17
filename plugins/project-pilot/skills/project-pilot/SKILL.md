@@ -3,7 +3,7 @@ name: project-pilot
 description: Lightweight cross-session collaboration for large projects and complex requirements. Use when the user describes work that may take multiple conversations and asks the agent to manage the process, preserve state, or focus their attention on results. Also use when taking over work in progress, context is becoming unreliable, repeated fixes are missing expectations, or the user is unsure what to do next. Keeps minimal project state so a fresh conversation can resume reliably, asks only outcome-changing questions, verifies delivery, and produces a copy-ready handoff prompt when needed. Do not use for simple tasks that can be completed safely in one session.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Project Pilot
@@ -31,7 +31,16 @@ Adopt an existing directory instead of overwriting it. Keep business deliverable
 
 `project.md` contains only stable facts: goal, success criteria, scope, key constraints, protected behavior, relevant repositories, and authoritative sources. Mark unknowns instead of guessing.
 
-`status.md` stays short and is updated in place. It contains only the current work unit, completed results, verification evidence, blockers or risks, next action, and whether user acceptance is pending. Do not keep a chat transcript.
+`status.md` stays short and is updated in place. Optimize it for a fresh agent deciding what to do next, not for documenting what the previous agent did. Use this order:
+
+1. `Current work unit`: the immediate objective, current phase, and observable acceptance gap.
+2. `Current state`: what is true now in the product or codebase, including decisions the next agent must preserve.
+3. `Verification`: only current, reproducible evidence and the last known result.
+4. `Blockers or risks`: unresolved facts, uncertainty, and anything requiring user input.
+5. `Next action`: the first concrete steps for the next agent and whether user acceptance is pending.
+6. `Changelog` (optional, last): a compact list of recently completed milestones only when they help explain the current state.
+
+Do not use `Completed results` as the main body or place it before current context. A chronological achievement list forces a fresh agent to reconstruct the present from history. Consolidate durable facts into `project.md`, consolidate still-relevant outcomes into `Current state`, move short-lived history to the bottom `Changelog`, and delete stale entries. Do not keep a chat transcript.
 
 Only when multiple conversations are actually working in parallel, add `agent-project/tasks/<task-id>.md` with the task goal, allowed and forbidden change scope, acceptance criteria, and next action. Prefer separate branches or worktrees; written ownership is not real isolation.
 
@@ -42,9 +51,10 @@ Before initializing, inspect the existing workspace, version-control state, auth
 When a fresh conversation resumes work:
 
 1. Read `project.md` and `status.md`, plus the specified task file for parallel work.
-2. Check real files, version-control state, and test results rather than trusting the summary blindly.
-3. If state conflicts with reality, prefer verifiable evidence and correct the state.
-4. Continue without asking the user to restate background unless a material blocker remains.
+2. From `Current work unit`, `Current state`, and `Next action`, state internally what is being solved now before reading the optional changelog. The changelog is supporting context, never the source of the next task.
+3. Check real files, version-control state, and test results rather than trusting the summary blindly.
+4. If state conflicts with reality, prefer verifiable evidence and correct the state.
+5. Continue without asking the user to restate background unless a material blocker remains.
 
 ## Execute
 
@@ -52,7 +62,7 @@ When a fresh conversation resumes work:
 - Handle implementation choices, routine debugging, file discovery, and low-risk reversible decisions autonomously.
 - Pause only for information unique to the user, choices that materially change the result, conflicting requirements, or high-risk and irreversible actions. Ask concise, grouped questions and provide a recommendation.
 - Support completion claims with code state, tests, runtime results, or reproducible checks. Implementation and self-verification mean “awaiting acceptance”; final completion requires user acceptance.
-- Update `status.md` after material progress, blockers, verification, user feedback, and before handoff. Translate user feedback into observable acceptance gaps before fixing it; do not repeat blind changes.
+- Update `status.md` after material progress, blockers, verification, user feedback, and before handoff. Rewrite it around the current state instead of appending another achievement section. Translate user feedback into observable acceptance gaps before fixing it; do not repeat blind changes.
 
 ## Switch conversations
 

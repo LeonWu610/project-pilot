@@ -19,6 +19,17 @@ agent-project/
 
 Parallel task files are added only when multiple conversations are actually working at the same time.
 
+`project.md` holds stable background and constraints. `status.md` is a present-tense handoff for the next agent, not an activity log. Its recommended order is:
+
+1. current work unit;
+2. current state;
+3. verification;
+4. blockers or risks;
+5. next action and acceptance state;
+6. optional changelog at the bottom.
+
+Keeping the changelog last prevents a fresh agent from mistaking historical achievements for current context or reconstructing the next task from old work. Durable facts belong in `project.md`; only recent milestones that still explain the present should remain in the changelog.
+
 ## Example use
 
 You do not need a fixed command. Describe the result naturally:
@@ -104,7 +115,7 @@ For GitHub Desktop, create or add a local repository using this folder, publish 
 
 ## Updating
 
-Edit the skill and plugin version together, commit the changes, and push them to `main`. Use semantic versions such as:
+Edit the skill and plugin version together, commit the changes, and push them to `main`. Keep the repository skill and any locally installed development copy synchronized. Use semantic versions such as:
 
 - `0.1.0`: first public preview
 - `0.2.0`: compatible feature improvements
